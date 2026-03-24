@@ -1,0 +1,34 @@
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\bin\Debug\Pong with C#.deps.json
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\bin\Debug\Pong with C#.runtimeconfig.json
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\bin\Debug\Pong with C#.dll
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\bin\Debug\Pong with C#.pdb
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\bin\Debug\GodotSharp.dll
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.csproj.AssemblyReference.cache
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.GeneratedMSBuildEditorConfig.editorconfig
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.AssemblyInfoInputs.cache
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.AssemblyInfo.cs
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.csproj.CoreCompileInputs.cache
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong wit.FD1CC33E.Up2Date
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.dll
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\refint\Pong with C#.dll
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.pdb
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\Pong with C#.genruntimeconfig.cache
+D:\adi\src\godot-playground\pong-with-c#\.godot\mono\temp\obj\Debug\ref\Pong with C#.dll
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\bin\Debug\Pong with C#.deps.json
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\bin\Debug\Pong with C#.runtimeconfig.json
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\bin\Debug\Pong with C#.dll
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\bin\Debug\Pong with C#.pdb
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\bin\Debug\GodotSharp.dll
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.csproj.AssemblyReference.cache
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.GeneratedMSBuildEditorConfig.editorconfig
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.AssemblyInfoInputs.cache
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.AssemblyInfo.cs
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.csproj.CoreCompileInputs.cache
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong wit.FD1CC33E.Up2Date
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.dll
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\refint\Pong with C#.dll
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.pdb
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\Pong with C#.genruntimeconfig.cache
+D:\adi\src\godot-playground\pong-with-csharp\.godot\mono\temp\obj\Debug\ref\Pong with C#.dll

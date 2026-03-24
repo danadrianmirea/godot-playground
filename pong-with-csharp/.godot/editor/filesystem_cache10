@@ -1,0 +1,13 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1774376210
+ball.png::CompressedTexture2D/CompressedTexture2D::1883173032698211872::1774375941::1774375964::1::::<><><>0<>0<>d0e9d7561dfb7abeac3bc4879c982d97<>res://.godot/imported/ball.png-9a4ca347acb7532f6ae347744a6b04f7.ctex::
+icon.webp::CompressedTexture2D/CompressedTexture2D::3626017087650301524::1774375941::1774375964::1::::<><><>0<>0<>c6c2d2a409d3db208320ab54c2d08e4f<>res://.godot/imported/icon.webp-e94f9a68b0f625a567a797079e4d325f.ctex::
+paddle.png::CompressedTexture2D/CompressedTexture2D::5196587423138255080::1774375941::1774375964::1::::<><><>0<>0<>a24746b3a934b6b0a9f6a12d3387023b<>res://.godot/imported/paddle.png-0e798fb0912613386507c9904d5cc01a.ctex::
+pong.tscn::PackedScene::111812096640808195::1774376027::0::1::::<><><>0<>0<><>::uid://c6db11ftsh4rn::::res://Logic/Paddle.cs<>uid://cgbjbhglgxf0k::::res://paddle.png<>uid://ciyquc6gwesng::::res://Logic/Ball.cs<>uid://13ht46tyr4ae::::res://ball.png<>uid://cim6es185kfto::::res://separator.png<>uid://dq2f6or8oqubc::::res://Logic/Wall.cs<>uid://cqx4f6inqpwjr::::res://Logic/CeilingFloor.cs
+README.md::TextFile/TextFile::-1::1774375941::0::1::::<><><>0<>0<><>::
+separator.png::CompressedTexture2D/CompressedTexture2D::5361015006615634424::1774375941::1774375964::1::::<><><>0<>0<>fe55e51b93c5a7dca5a6d4db280ce594<>res://.godot/imported/separator.png-f981c8489b9148e2e1dc63398273da74.ctex::
+::res://Logic/::1774375964
+Ball.cs::CSharpScript/CSharpScript::5384904523588084744::1774375941::0::1::::<><><>0<>0<><>::
+CeilingFloor.cs::CSharpScript/CSharpScript::5945114916892794035::1774375941::0::1::::<><><>0<>0<><>::
+Paddle.cs::CSharpScript/CSharpScript::6954997175280441275::1774375941::0::1::::<><><>0<>0<><>::
+Wall.cs::CSharpScript/CSharpScript::8338381456329626164::1774375941::0::1::::<><><>0<>0<><>::

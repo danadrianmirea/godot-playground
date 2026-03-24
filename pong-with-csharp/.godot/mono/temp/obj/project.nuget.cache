@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "CZKKoa8NU88=",
+  "success": true,
+  "projectFilePath": "D:\\adi\\src\\godot-playground\\pong-with-csharp\\Pong with C#.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\adi\\.nuget\\packages\\godot.sourcegenerators\\4.4.1\\godot.sourcegenerators.4.4.1.nupkg.sha512",
+    "C:\\Users\\adi\\.nuget\\packages\\godotsharp\\4.4.1\\godotsharp.4.4.1.nupkg.sha512",
+    "C:\\Users\\adi\\.nuget\\packages\\godotsharpeditor\\4.4.1\\godotsharpeditor.4.4.1.nupkg.sha512"
+  ],
+  "logs": []
+}
