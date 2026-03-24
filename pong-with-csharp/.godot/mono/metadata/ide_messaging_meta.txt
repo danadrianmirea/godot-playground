@@ -1,2 +1,0 @@
-﻿51051
-D:/godot/Godot_v4.4.1-stable_mono_win64.exe
