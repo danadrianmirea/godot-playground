@@ -28,6 +28,7 @@ var equipped = {}
 var parts = {}
 var phase = 0.0
 var zoom = 3.35
+var mouse_released := false
 @onready var model = $Model
 @onready var orbit = $Orbit
 
@@ -39,7 +40,12 @@ func _ready():
 		apply_preview()
 		return
 	dress()
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	get_window().focus_entered.connect(_capture_mouse)
+	_capture_mouse()
+
+func _capture_mouse():
+	if not mouse_released and get_window().has_focus():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func apply_preview():
 	equipped.clear()
@@ -109,6 +115,7 @@ func update_prompt():
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
+			mouse_released = true
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		if not (event.keycode in [KEY_E, KEY_F]) or rack_distance() > REACH:
 			return
@@ -124,7 +131,8 @@ func _unhandled_input(event):
 		update_prompt()
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			mouse_released = false
+			_capture_mouse()
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			zoom = max(1.45, zoom - 0.3)
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -136,7 +144,8 @@ func _unhandled_input(event):
 func _physics_process(dt):
 	update_prompt()
 	var dir = Vector3.ZERO
-	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+	# Keyboard movement is independent of whether the pointer is captured.
+	if get_window().has_focus():
 		dir.x = int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A))
 		dir.z = int(Input.is_key_pressed(KEY_S)) - int(Input.is_key_pressed(KEY_W))
 	dir = dir.normalized().rotated(Vector3.UP, orbit.rotation.y)
