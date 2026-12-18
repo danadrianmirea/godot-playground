@@ -1,8 +1,11 @@
-Open Fencer.blend in Blender 4.0 or later. Alt-H reveals the equipment meshes. The hierarchy uses separate objects pivoting at the hips, knees, ankles, shoulders and elbows. Godot animates the joints in Player.gd and swaps visible meshes by stage. Keep object names and pivots intact when exporting all objects to Fencer.glb with +Y up, including hidden objects.
+# HEMA fencer
 
-The head uses an adapted subset of MakeHuman's CC0 base.obj. Original license and credits are in base.obj.
-https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj
+Edit the polygon meshes in [Fencer.blend](Fencer.blend) and [GearRack.blend](GearRack.blend) directly. Each file contains its own copy of the equipment. Apply design changes to both copies. The blackened steel weave is packed into each file.
 
-To regenerate the original Blender and GLB files from the project root, run `blender -b --factory-startup --python source/fencer.py`. This overwrites manual edits to both files.
+The player opens in training clothes. Press Alt-H in Blender's 3D viewport to reveal the equipment. Hide the corresponding clothing while checking fit. Keep the object names, parenting and origins intact. Player.gd rotates the rigid Torso, Arm, Fore, Thigh, Shin and Trainer objects and switches meshes by name.
 
-The same script also regenerates GearRack.blend and GearRack.glb. Within one meter of any rack edge, E equips the nearest available piece and F returns the worn piece whose rack slot is closest. Both keys work once per press.
+Export the complete scene as glTF Binary with +Y up, including hidden objects. Save to Fencer.glb or GearRack.glb in the project root. Godot extracts the packed texture during import. Each pickup must remain a single mesh with its origin at the rack slot.
+
+In Godot, select Player and use Preview Gear to check individual pieces. The game starts in training clothes. E picks up gear and F returns it within one metre of the stand.
+
+[Training clothes](FencerPreview.png) · [Full kit](Equipped.png) · [Mask](MaskPreview.png) · [Rack](GearRackPreview.png)
