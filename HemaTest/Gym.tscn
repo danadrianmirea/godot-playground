@@ -1,7 +1,9 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://Hall.glb" type="PackedScene" id=1]
 [ext_resource path="res://Gym.gd" type="Script" id=2]
+[ext_resource path="res://Player.tscn" type="PackedScene" id=3]
+[ext_resource path="res://GearRack.glb" type="PackedScene" id=4]
 
 [sub_resource type="Environment" id=1]
 ambient_light_color = Color( 0.94, 0.96, 1, 1 )
@@ -13,11 +15,14 @@ extents = Vector3( 17, 0.1, 10 )
 [sub_resource type="BoxShape" id=3]
 extents = Vector3( 17, 4.5, 0.1 )
 
+[sub_resource type="BoxShape" id=4]
+extents = Vector3( 2.74, 0.99, 0.34 )
+
 [node name="Gym" type="Spatial"]
 script = ExtResource( 2 )
 
 [node name="Hall" parent="." instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.34813, 0.169249, -0.841847 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.33675, -0.307654, 0.325873 )
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource( 1 )
@@ -30,10 +35,8 @@ shadow_enabled = true
 directional_shadow_mode = 0
 directional_shadow_max_distance = 39.0
 
-[node name="View" type="Camera" parent="."]
-transform = Transform( 0.5, -0.0346, -0.8653, 0, 0.9992, -0.04, 0.866, 0.02, 0.4996, -14.6, 2.15, 7.95 )
-current = true
-fov = 52.0
+[node name="Player" parent="." instance=ExtResource( 3 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 0.18, -5.9 )
 
 [node name="Boundary" type="StaticBody" parent="."]
 
@@ -56,3 +59,17 @@ shape = SubResource( 3 )
 [node name="End-17" type="CollisionShape" parent="Boundary"]
 transform = Transform( -2.57126e-08, 0, 1, 0, 1, 0, -0.588235, 0, -4.37114e-08, -17, 4.5, 0 )
 shape = SubResource( 3 )
+
+[node name="GearRack" parent="." instance=ExtResource( 4 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.17, -8.97 )
+
+[node name="Stand" type="StaticBody" parent="GearRack"]
+
+[node name="Shape" type="CollisionShape" parent="GearRack/Stand"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0 )
+shape = SubResource( 4 )
+
+[node name="RackLight" type="DirectionalLight" parent="GearRack"]
+transform = Transform( 0.829038, -0.296327, 0.474223, 0, 0.848048, 0.529919, -0.559193, -0.439323, 0.703064, 0, 0, 0 )
+light_energy = 0.9
+light_cull_mask = 4
