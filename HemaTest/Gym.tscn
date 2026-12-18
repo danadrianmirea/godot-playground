@@ -8,7 +8,7 @@
 [sub_resource type="Environment" id="1"]
 ambient_light_source = 2
 ambient_light_color = Color(0.94, 0.96, 1, 1)
-ambient_light_energy = 0.68
+ambient_light_energy = 0.47
 
 [sub_resource type="BoxShape3D" id="2"]
 size = Vector3(34, 0.2, 20)
@@ -36,8 +36,19 @@ shadow_enabled = true
 directional_shadow_mode = 0
 directional_shadow_max_distance = 39.0
 
+[node name="CourtLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-54, -38, 0)
+light_color = Color(1, 0.965, 0.92, 1)
+light_energy = 0.22
+shadow_enabled = true
+shadow_caster_mask = 6
+shadow_bias = 0.035
+shadow_normal_bias = 0.5
+directional_shadow_mode = 1
+directional_shadow_max_distance = 18.0
+
 [node name="Player" parent="." unique_id=743470369 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 0.18, -5.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, -0.307654, -5.9)
 
 [node name="Boundary" type="StaticBody3D" parent="." unique_id=328233304]
 
@@ -62,7 +73,7 @@ transform = Transform3D(-2.57126e-08, 0, 1, 0, 1, 0, -0.588235, 0, -4.37114e-08,
 shape = SubResource("3")
 
 [node name="GearRack" parent="." unique_id=255784994 instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.17, -8.97)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -0.307654, -8.97)
 
 [node name="Stand" type="StaticBody3D" parent="GearRack" unique_id=1483362269]
 
