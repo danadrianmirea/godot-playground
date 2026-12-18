@@ -1,4 +1,4 @@
-extends KinematicBody
+extends CharacterBody3D
 
 # Each item lists the meshes to put on, then the layers they replace.
 const KIT = [
@@ -13,14 +13,13 @@ const KIT = [
 const SLOTS = ["Pants", "Knees", "Gambeson", "Elbows", "Gloves", "Headgear", "Sword"]
 const TITLES = ["HEMA pants", "knee protectors", "gambeson", "elbow protectors", "gloves", "HEMA mask", "feder"]
 const REACH = 1.0
-onready var rack = get_node_or_null("../GearRack")
+@onready var rack = get_node_or_null("../GearRack")
 var equipped = {}
 var parts = {}
-var velocity = Vector3.ZERO
 var phase = 0.0
 var zoom = 3.35
-onready var model = $Model
-onready var orbit = $Orbit
+@onready var model = $Model
+@onready var orbit = $Orbit
 
 func _ready():
     index_parts(model)
@@ -30,7 +29,7 @@ func _ready():
 func index_parts(parent):
     for child in parent.get_children():
         parts[child.name] = child
-        if child is MeshInstance:
+        if child is MeshInstance3D:
             child.layers = 3
         index_parts(child)
 
@@ -51,7 +50,7 @@ func rack_distance():
     # Horizontal distance from the player center to the nearest rack edge.
     var box = rack.get_node("Stand/Shape")
     var pos = box.to_local(global_transform.origin).abs()
-    var half = box.shape.extents
+    var half = box.shape.size * 0.5
     return Vector2(max(0.0, pos.x-half.x), max(0.0, pos.z-half.z)).length()
 
 # Hidden rack meshes retain their home positions for returns.
@@ -86,11 +85,11 @@ func update_prompt():
 
 func _unhandled_input(event):
     if event is InputEventKey and event.pressed and not event.echo:
-        if event.scancode == KEY_ESCAPE:
+        if event.keycode == KEY_ESCAPE:
             Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-        if not (event.scancode in [KEY_E, KEY_F]) or rack_distance() > REACH:
+        if not (event.keycode in [KEY_E, KEY_F]) or rack_distance() > REACH:
             return
-        var returning = event.scancode == KEY_F
+        var returning = event.keycode == KEY_F
         var index = nearest_slot(returning)
         if index < 0:
             return
@@ -101,11 +100,11 @@ func _unhandled_input(event):
         dress()
         update_prompt()
     if event is InputEventMouseButton and event.pressed:
-        if event.button_index == BUTTON_LEFT:
+        if event.button_index == MOUSE_BUTTON_LEFT:
             Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-        if event.button_index == BUTTON_WHEEL_UP:
+        if event.button_index == MOUSE_BUTTON_WHEEL_UP:
             zoom = max(1.45, zoom - 0.3)
-        if event.button_index == BUTTON_WHEEL_DOWN:
+        if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
             zoom = min(5.0, zoom + 0.3)
     if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
         orbit.rotation.y -= event.relative.x * 0.003
@@ -120,22 +119,24 @@ func _physics_process(dt):
     dir = dir.normalized().rotated(Vector3.UP, orbit.rotation.y)
     var target = dir * (4.8 if Input.is_key_pressed(KEY_SHIFT) else 1.65)
     var horizontal = Vector3(velocity.x,0,velocity.z).move_toward(target, dt * 17)
-    velocity = move_and_slide(horizontal + Vector3.UP * (velocity.y - dt * 18), Vector3.UP)
+    velocity = horizontal + Vector3.UP * (velocity.y - dt * 18)
+    move_and_slide()
     if dir.length_squared() > 0.1:
         model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x,dir.z), min(dt*14,1.0))
     animate_stride(Vector2(velocity.x,velocity.z).length(),dt)
     var origin = orbit.global_transform.origin
     var offset = Vector3(min(0.64,zoom*0.26),0,zoom)
-    var back = orbit.global_transform.basis.xform(offset).normalized()
-    var hit = get_world().direct_space_state.intersect_ray(origin,origin+back*offset.length(),[self])
-    $Orbit/Camera.translation = offset if hit.empty() else offset.normalized()*max(0.1,origin.distance_to(hit.position)-0.16)
+    var query = PhysicsRayQueryParameters3D.create(origin, orbit.to_global(offset))
+    query.exclude = [get_rid()]
+    var hit = get_world_3d().direct_space_state.intersect_ray(query)
+    $Orbit/Camera.position = offset if hit.is_empty() else offset.normalized()*max(0.1,origin.distance_to(hit.position)-0.16)
 
 func animate_stride(speed, dt):
     var moving = clamp(speed / 1.65, 0.0, 1.0)
     var run = clamp((speed-1.65)/3.15,0.0,1.0)
     phase = fmod(phase + dt * speed * TAU / lerp(1.55,3.25,run),TAU)
     var swing = sin(phase)*moving
-    model.translation.y = -0.85 * (1.0-cos(swing*(0.39+run*0.30))) + run*0.14*swing*swing
+    model.position.y = -0.85 * (1.0-cos(swing*(0.39+run*0.30))) + run*0.14*swing*swing
     parts.Torso.rotation.x = 0.15 * run
     parts.Torso.rotation.y = swing * 0.12
     for side in ["R","L"]:

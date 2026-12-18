@@ -1,75 +1,76 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene format=3 uid="uid://dcqd80267372e"]
 
-[ext_resource path="res://Hall.glb" type="PackedScene" id=1]
-[ext_resource path="res://Gym.gd" type="Script" id=2]
-[ext_resource path="res://Player.tscn" type="PackedScene" id=3]
-[ext_resource path="res://GearRack.glb" type="PackedScene" id=4]
+[ext_resource type="PackedScene" uid="uid://bjruhjg4uxig5" path="res://Hall.glb" id="1"]
+[ext_resource type="Script" uid="uid://6cus3kweq0ju" path="res://Gym.gd" id="2"]
+[ext_resource type="PackedScene" path="res://Player.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bkgico0dba20n" path="res://GearRack.glb" id="4"]
 
-[sub_resource type="Environment" id=1]
-ambient_light_color = Color( 0.94, 0.96, 1, 1 )
+[sub_resource type="Environment" id="1"]
+ambient_light_source = 2
+ambient_light_color = Color(0.94, 0.96, 1, 1)
 ambient_light_energy = 0.68
 
-[sub_resource type="BoxShape" id=2]
-extents = Vector3( 17, 0.1, 10 )
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(34, 0.2, 20)
 
-[sub_resource type="BoxShape" id=3]
-extents = Vector3( 17, 4.5, 0.1 )
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(34, 9, 0.2)
 
-[sub_resource type="BoxShape" id=4]
-extents = Vector3( 2.74, 0.99, 0.34 )
+[sub_resource type="BoxShape3D" id="4"]
+size = Vector3(5.48, 1.98, 0.68)
 
-[node name="Gym" type="Spatial"]
-script = ExtResource( 2 )
+[node name="Gym" type="Node3D" unique_id=754291618]
+script = ExtResource("2")
 
-[node name="Hall" parent="." instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.33675, -0.307654, 0.325873 )
+[node name="Hall" parent="." unique_id=100810499 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.33675, -0.307654, 0.325873)
 
-[node name="Environment" type="WorldEnvironment" parent="."]
-environment = SubResource( 1 )
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=273191196]
+environment = SubResource("1")
 
-[node name="Sun" type="DirectionalLight" parent="."]
-transform = Transform( 0.915, 0.232, -0.33, 0, 0.818, 0.576, 0.403, -0.527, 0.75, 0, 7, 0 )
-light_color = Color( 1, 0.95, 0.85, 1 )
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1757635110]
+transform = Transform3D(0.915, 0.232, -0.33, 0, 0.818, 0.576, 0.403, -0.527, 0.75, 0, 7, 0)
+light_color = Color(1, 0.95, 0.85, 1)
 light_energy = 0.95
 shadow_enabled = true
 directional_shadow_mode = 0
 directional_shadow_max_distance = 39.0
 
-[node name="Player" parent="." instance=ExtResource( 3 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 0.18, -5.9 )
+[node name="Player" parent="." unique_id=743470369 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 0.18, -5.9)
 
-[node name="Boundary" type="StaticBody" parent="."]
+[node name="Boundary" type="StaticBody3D" parent="." unique_id=328233304]
 
-[node name="Floor" type="CollisionShape" parent="Boundary"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0 )
-shape = SubResource( 2 )
+[node name="Floor" type="CollisionShape3D" parent="Boundary" unique_id=1251044967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("2")
 
-[node name="Side10" type="CollisionShape" parent="Boundary"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 10 )
-shape = SubResource( 3 )
+[node name="Side10" type="CollisionShape3D" parent="Boundary" unique_id=1992708261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 10)
+shape = SubResource("3")
 
-[node name="Side-10" type="CollisionShape" parent="Boundary"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -10 )
-shape = SubResource( 3 )
+[node name="Side-10" type="CollisionShape3D" parent="Boundary" unique_id=1914845803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -10)
+shape = SubResource("3")
 
-[node name="End17" type="CollisionShape" parent="Boundary"]
-transform = Transform( -2.57126e-08, 0, 1, 0, 1, 0, -0.588235, 0, -4.37114e-08, 17, 4.5, 0 )
-shape = SubResource( 3 )
+[node name="End17" type="CollisionShape3D" parent="Boundary" unique_id=1820823120]
+transform = Transform3D(-2.57126e-08, 0, 1, 0, 1, 0, -0.588235, 0, -4.37114e-08, 17, 4.5, 0)
+shape = SubResource("3")
 
-[node name="End-17" type="CollisionShape" parent="Boundary"]
-transform = Transform( -2.57126e-08, 0, 1, 0, 1, 0, -0.588235, 0, -4.37114e-08, -17, 4.5, 0 )
-shape = SubResource( 3 )
+[node name="End-17" type="CollisionShape3D" parent="Boundary" unique_id=1754307545]
+transform = Transform3D(-2.57126e-08, 0, 1, 0, 1, 0, -0.588235, 0, -4.37114e-08, -17, 4.5, 0)
+shape = SubResource("3")
 
-[node name="GearRack" parent="." instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.17, -8.97 )
+[node name="GearRack" parent="." unique_id=255784994 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.17, -8.97)
 
-[node name="Stand" type="StaticBody" parent="GearRack"]
+[node name="Stand" type="StaticBody3D" parent="GearRack" unique_id=1483362269]
 
-[node name="Shape" type="CollisionShape" parent="GearRack/Stand"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0 )
-shape = SubResource( 4 )
+[node name="Shape" type="CollisionShape3D" parent="GearRack/Stand" unique_id=1487406221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0)
+shape = SubResource("4")
 
-[node name="RackLight" type="DirectionalLight" parent="GearRack"]
-transform = Transform( 0.829038, -0.296327, 0.474223, 0, 0.848048, 0.529919, -0.559193, -0.439323, 0.703064, 0, 0, 0 )
+[node name="RackLight" type="DirectionalLight3D" parent="GearRack" unique_id=449032485]
+transform = Transform3D(0.829038, -0.296327, 0.474223, 0, 0.848048, 0.529919, -0.559193, -0.439323, 0.703064, 0, 0, 0)
 light_energy = 0.9
 light_cull_mask = 4
